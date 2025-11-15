@@ -149,6 +149,43 @@
         nav {
             animation: fadeIn 0.8s ease-out;
         }
+
+        /* Mobile menu animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-menu-enter {
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .mobile-menu-item {
+            opacity: 0;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .mobile-menu-item:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .mobile-menu-item:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .mobile-menu-item:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .mobile-menu-item:nth-child(4) {
+            animation-delay: 0.2s;
+        }
     </style>
 </head>
 <body>
@@ -167,6 +204,7 @@
 
         function CareacuWebsite() {
             const [activeSection, setActiveSection] = useState('home');
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
             // Intersection Observer for scroll animations
             useEffect(() => {
@@ -205,6 +243,7 @@
 
             const scrollToSection = (section) => {
                 setActiveSection(section);
+                setMobileMenuOpen(false);
                 const element = document.getElementById(section);
                 if (element) {
                     element.scrollIntoView({ behavior: 'smooth' });
@@ -217,13 +256,36 @@
                     <nav className="fixed top-0 w-full backdrop-blur-sm z-50 border-b border-gray-100" style={{backgroundColor: 'rgba(253, 253, 253, 0.95)'}}>
                         <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
                             <img src="logo.svg" alt="CAREĀCU" className="h-6" />
-                            <div className="flex gap-8 text-sm tracking-wider">
+
+                            {/* Desktop Menu */}
+                            <div className="hidden md:flex gap-8 text-sm tracking-wider">
                                 <button onClick={() => scrollToSection('home')} className="hover:opacity-60 transition-opacity">HOME</button>
                                 <button onClick={() => scrollToSection('about')} className="hover:opacity-60 transition-opacity">ABOUT</button>
                                 <button onClick={() => scrollToSection('treatments')} className="hover:opacity-60 transition-opacity">TREATMENTS</button>
                                 <button onClick={() => scrollToSection('contact')} className="hover:opacity-60 transition-opacity">CONTACT</button>
                             </div>
+
+                            {/* Mobile Menu Button */}
+                            <button
+                                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                                className="md:hidden text-2xl"
+                                aria-label="Toggle menu"
+                            >
+                                ≡
+                            </button>
                         </div>
+
+                        {/* Mobile Menu */}
+                        {mobileMenuOpen && (
+                            <div className="md:hidden border-t border-gray-100 mobile-menu-enter" style={{backgroundColor: 'rgba(253, 253, 253, 0.98)'}}>
+                                <div className="flex flex-col px-6 py-4 gap-4 text-sm tracking-wider">
+                                    <button onClick={() => scrollToSection('home')} className="text-left py-2 hover:opacity-60 transition-opacity mobile-menu-item">HOME</button>
+                                    <button onClick={() => scrollToSection('about')} className="text-left py-2 hover:opacity-60 transition-opacity mobile-menu-item">ABOUT</button>
+                                    <button onClick={() => scrollToSection('treatments')} className="text-left py-2 hover:opacity-60 transition-opacity mobile-menu-item">TREATMENTS</button>
+                                    <button onClick={() => scrollToSection('contact')} className="text-left py-2 hover:opacity-60 transition-opacity mobile-menu-item">CONTACT</button>
+                                </div>
+                            </div>
+                        )}
                     </nav>
 
                     {/* Hero Section */}
